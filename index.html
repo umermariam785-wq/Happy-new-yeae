@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maryam's Magical New Year 2027</title>
+<style>
+:root{--pink:#ff9acb;--gold:#ffe6a8;--lav:#d8b5ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;color:#fff;background:radial-gradient(circle at top,#63346f 0,#24133f 48%,#100b25 100%);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffc8e8 1px,transparent 1px);background-size:67px 67px,103px 103px;background-position:0 0,30px 40px;opacity:.3;animation:twinkle 5s infinite alternate}
+@keyframes twinkle{to{opacity:.65}}
+.page{display:none;min-height:100vh;padding:42px 18px 55px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;z-index:1}
+.page.active{display:flex}
+.card{width:min(100%,520px);padding:30px 23px;border:1px solid #f6c5e8;border-radius:28px;background:rgba(255,255,255,.09);box-shadow:0 15px 55px #08041480;backdrop-filter:blur(8px)}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.12;color:#ffe0f0;text-shadow:0 0 20px #ff85c7;margin:12px 0}
+h2{color:var(--gold);font-size:1.55rem}
+p{font-size:1.08rem;line-height:1.7;color:#f8eafa}
+.small{font-size:.9rem;color:#e7cde9}
+button{border:0;border-radius:30px;padding:14px 23px;margin:8px;background:linear-gradient(100deg,#ff82b9,#a978f5);color:white;font-size:1rem;font-weight:bold;box-shadow:0 6px 20px #a64b9c55;cursor:pointer}
+button:active{transform:scale(.97)}
+input{width:100%;max-width:330px;padding:15px;border:1px solid #ffd0e8;border-radius:25px;text-align:center;font-size:1rem;margin:12px 0;background:#fff;color:#38213f}
+.emoji{font-size:3rem;animation:float 2.4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-9px) rotate(5deg)}}
+.progress{font-size:.8rem;letter-spacing:3px;color:#ffd3e9;margin-bottom:18px}
+footer{margin-top:24px;color:#d9b7dc;font-size:.85rem}
+.spark{font-size:1.5rem;letter-spacing:9px}
+#nameError{color:#ffe5a8;min-height:22px}
+</style>
+</head>
+<body>
+<section class="page active" id="p1">
+ <div class="spark">✦ ✨ ✦</div><div class="emoji">🎆</div>
+ <h1>Welcome to 2027</h1>
+ <div class="card"><h2>A Magical Little Journey</h2>
+ <p>Some surprises are better when you discover them one step at a time. Are you ready?</p>
+ <button onclick="go(2)">I'm Ready! ✨</button></div>
+ <footer>Made with sparkle by Maryam ♡</footer>
+</section>
+<section class="page" id="p2">
+ <div class="progress">QUESTION 01 · 04</div><div class="emoji">🌟</div>
+ <div class="card"><h1>One Little Question</h1>
+ <p>Do you believe a new year can bring fresh hopes and beautiful beginnings?</p>
+ <button onclick="go(3)">Yes, absolutely 💗</button>
+ <button onclick="go(3)">I hope so ✨</button></div>
+</section>
+<section class="page" id="p3">
+ <div class="progress">QUESTION 02 · 04</div><div class="emoji">💌</div>
+ <div class="card"><h1>Let's Meet!</h1>
+ <p>Every lovely journey deserves to know who's joining. What should we call you?</p>
+ <input id="visitorName" maxlength="32" placeholder="Type your name here">
+ <div id="nameError"></div><button onclick="saveName()">Continue 💜</button></div>
+</section>
+<section class="page" id="p4">
+ <div class="progress">A LITTLE SURPRISE</div><div class="emoji">🎀</div>
+ <div class="card"><h1 id="hello">Hello!</h1>
+ <p>So happy you're here. Now let's make a little wish for the year ahead.</p>
+ <button onclick="go(5)">Make a Wish 🌠</button></div>
+</section>
+<section class="page" id="p5">
+ <div class="progress">QUESTION 03 · 04</div><div class="emoji">🌙</div>
+ <div class="card"><h1>Choose Your Wish</h1>
+ <p>What would you love more of in 2027?</p>
+ <button onclick="choose('Happiness')">Happiness 😊</button>
+ <button onclick="choose('Success')">Success 🌟</button>
+ <button onclick="choose('Peace')">Peace 🕊️</button>
+ <button onclick="choose('Beautiful memories')">Beautiful memories 💞</button></div>
+</section>
+<section class="page" id="p6">
+ <div class="progress">YOUR NEW YEAR MESSAGE</div><div class="emoji">🎆</div>
+ <div class="card"><h1>Happy New Year 2027!</h1>
+ <h2 id="dearName">Dear Friend 💗</h2>
+ <p id="wishText">May your year be full of joy, courage, kind people and wonderful surprises.</p>
+ <p>May every new day bring a reason to smile, and may your dreams find their way to you.</p>
+ <button onclick="go(7)">One Last Surprise 💌</button></div>
+</section>
+<section class="page" id="p7">
+ <div class="progress">A FINAL NOTE</div><div class="emoji">💖</div>
+ <div class="card"><h1>Keep Shining!</h1>
+ <p id="finalName">Dear Friend,</p>
+ <p>Thank you for being part of this little New Year journey. Keep dreaming, keep learning, and never forget how much good can begin with one small step.</p>
+ <h2>Here's to a beautiful 2027! ✨</h2>
+ <button onclick="go(1)">Experience Again ↻</button></div>
+ <footer>Created with love and wishes · Maryam</footer>
+</section>
+<script>
+function go(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+let visitor='Friend';
+function saveName(){let v=document.getElementById('visitorName').value.trim();if(!v){document.getElementById('nameError').textContent='Please enter your name first 💗';return;}visitor=v;document.getElementById('hello').textContent='Welcome, '+visitor+'!';go(4);}
+function choose(w){document.getElementById('dearName').textContent='Dear '+visitor+' 💗';document.getElementById('wishText').textContent='May 2027 bring you more '+w.toLowerCase()+', along with good health, confidence, kind moments and lovely memories.';document.getElementById('finalName').textContent='Dear '+visitor+', keep shining!';go(6);}
+</script>
+</body>
+</html>
